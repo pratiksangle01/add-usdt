@@ -186,7 +186,7 @@
       <h2>MetaMask: alternate 1-tap add</h2>
       <p class="lead">If the button above doesn't work, use Tronscan:</p>
       <ol class="steps">
-        <li>Open <a href="https://tronscan.org/#/token20/TBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy" target="_blank" rel="noopener">Tronscan token page</a></li>
+        <li>Open <a href="https://tronscan.org/token20/TBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy" target="_blank" rel="noopener">Tronscan token page</a></li>
         <li>Click <b>More</b> → <b>Add token to MetaMask (Web3)</b></li>
         <li>Confirm in MetaMask — done.</li>
       </ol>
@@ -205,7 +205,7 @@
     </div>
 
     <div class="links">
-      <a class="linkbtn" href="https://tronscan.org/#/token20/TBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy" target="_blank" rel="noopener">View on TronScan</a>
+      <a class="linkbtn" href="https://tronscan.org/token20/TBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy" target="_blank" rel="noopener">View on TronScan</a>
     </div>
   </section>
 
@@ -225,7 +225,7 @@
       </p>
       <div class="links">
         <a class="linkbtn" href="https://link.trustwallet.com/add_asset?asset=c195_tTBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy">Trust Wallet deep link</a>
-        <a class="linkbtn" href="https://tronscan.org/#/token20/TBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy">TronScan token</a>
+        <a class="linkbtn" href="https://tronscan.org/token20/TBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy">TronScan token</a>
       </div>
     </section>
   </noscript>
@@ -360,11 +360,8 @@
     }
   });
 
-  // ---- QR code (generated client-side via API) ----
-  qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=https%3A%2F%2Ftronscan.org%2F%23%2Ftoken20%2FTBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy&bgcolor=ffffff&color=0b1220";
-  qrImg.onerror = function () {
-    qrImg.src = "qr-contract.png";
-  };
+  // ---- QR code (static PNG encoding plain contract address) ----
+  qrImg.src = "qr-contract.png";
 })();
 </script>
 </body>

@@ -247,6 +247,11 @@
     version: "1.0",
     url: TL_URL
   }));
+  var WALLET_DEEPLINK = "tronlinkoutside://pull.activity?param=" + encodeURIComponent(JSON.stringify({
+    action: "open",
+    protocol: "TronLink",
+    version: "1.0"
+  }));
 
   var openBtn = document.getElementById("openBtn");
   var openBtnText = document.getElementById("openBtnText");
@@ -359,9 +364,13 @@
     try { window.location.href = DEEPLINK; } catch (e) {}
   }
 
+  function fireWalletLink() {
+    try { window.location.href = WALLET_DEEPLINK; } catch (e) {}
+  }
+
   openBtn.addEventListener("click", function () {
     if (state === "success") {
-      fireDeepLink();
+      fireWalletLink();
       return;
     }
     if (busy) return;

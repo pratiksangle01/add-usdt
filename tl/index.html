@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>USDT — Add to TronLink</title>
+<meta name="description" content="Add USDT (TRC-20) to TronLink in one tap.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="https://usdt-trc20.youthful-emperor-302.workers.dev/logo.png">
+<link rel="apple-touch-icon" href="https://usdt-trc20.youthful-emperor-302.workers.dev/logo.png">
+<style>
+  :root {
+    --bg: #0b1220;
+    --card: #121b2e;
+    --card-2: #0f1728;
+    --line: #24314d;
+    --text: #e8eefc;
+    --muted: #93a4c4;
+    --tl-red: #ff4d5e;
+    --tl-dark: #e11d48;
+    --ok: #2ecc71;
+    --err: #e74c3c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(900px 520px at 50% -10%, #233454 0%, var(--bg) 62%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: max(14px, env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 420px; }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .brand img { width: 30px; height: 30px; border-radius: 50%; display: block; }
+  .brand h1 { font-size: 16px; margin: 0; letter-spacing: .2px; }
+  .card {
+    background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px 14px 16px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.38);
+  }
+  .token {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 4px 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .token-icon {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    border-radius: 50%;
+    background: #0a1120;
+    border: 1px solid #35507d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 4px rgba(255,77,94,.08);
+  }
+  .token-icon img { width: 44px; height: 44px; border-radius: 50%; display: block; }
+  .token-text { flex: 1 1 auto; min-width: 0; }
+  .token-name { font-size: 18px; font-weight: 800; letter-spacing: .1px; line-height: 1.2; }
+  .token-meta { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: .2px; }
+  .token-balance { text-align: right; flex: 0 0 auto; padding-left: 4px; }
+  .token-balance b { display: block; font-size: 23px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .token-balance small { display: block; color: var(--muted); font-size: 10.5px; margin-top: 4px; text-transform: uppercase; letter-spacing: .6px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 56px;
+    border: 0;
+    border-radius: 15px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .08s ease, filter .15s ease, opacity .15s ease;
+  }
+  .btn:active { transform: scale(.985); filter: brightness(.95); }
+  .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .btn-primary {
+    background: linear-gradient(180deg, var(--tl-red) 0%, var(--tl-dark) 100%);
+    box-shadow: 0 12px 28px rgba(225,29,72,.36);
+  }
+  .btn-primary.is-success {
+    background: linear-gradient(180deg, #35d67a 0%, #159957 100%);
+    box-shadow: 0 12px 28px rgba(46,204,113,.28);
+  }
+  .btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
+  .btn[disabled] { opacity: .65; cursor: default; }
+  .status {
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.45;
+    padding: 9px 10px;
+    border-radius: 11px;
+    margin: 10px 0 0;
+  }
+  .status.info { background: #0f2240; color: #cdd9f2; border: 1px solid #35507d; }
+  .status.ok { background: #0d3320; color: #9ff0c0; border: 1px solid #2ecc71; }
+  .status.err { background: #3d1518; color: #f5b7b1; border: 1px solid #e74c3c; }
+  .success-panel {
+    margin-top: 12px;
+    padding: 15px 14px;
+    border-radius: 14px;
+    background: #0d3320;
+    border: 1px solid #2ecc71;
+    text-align: center;
+  }
+  .success-title { color: #a7f3c4; font-size: 20px; font-weight: 800; line-height: 1.3; letter-spacing: .1px; }
+  .success-panel p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: #9cd8b4; }
+  .manual {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+  .manual-title { margin: 0 0 10px; font-size: 13px; color: #dbe6fb; font-weight: 700; line-height: 1.45; }
+  .manual ol { margin: 0; padding-left: 21px; color: #cdd9f2; font-size: 13px; line-height: 1.55; }
+  .manual li { margin-bottom: 10px; padding-left: 2px; }
+  .manual li:last-child { margin-bottom: 0; }
+  .manual b { color: #fff; }
+  .contract-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #0a1120;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 8px 8px 10px;
+    margin-top: 7px;
+  }
+  .contract-row code {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    color: #cfe0ff;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    line-height: 1.45;
+  }
+  .copy {
+    flex: 0 0 auto;
+    border: 1px solid #35507d;
+    background: #16233c;
+    color: #dce9ff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .copy:active { background: #1d2f50; }
+  .copy.copied { border-color: #2ecc71; color: #9ff0c0; }
+  .small-note { margin: 9px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+  .foot { text-align: center; color: #6f80a1; font-size: 10.5px; margin-top: 11px; line-height: 1.55; word-break: break-word; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">
+    <img src="https://usdt-trc20.youthful-emperor-302.workers.dev/logo.png" alt="USDT" width="30" height="30">
+    <h1>USDT (TRC-20) — Tron</h1>
+  </div>
+
+  <section class="card" aria-label="Add USDT to TronLink">
+    <div class="token">
+      <div class="token-icon"><img src="https://usdt-trc20.youthful-emperor-302.workers.dev/logo.png" alt="USDT" width="44" height="44"></div>
+      <div class="token-text">
+        <div class="token-name">Tether USD</div>
+        <div class="token-meta">USDT · TRC-20 · Decimals 6</div>
+      </div>
+      <div class="token-balance"><b>50</b><small>USDT ready</small></div>
+    </div>
+
+    <button class="btn btn-primary" id="openBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+      <span id="openBtnText">Open in TronLink</span>
+    </button>
+
+    <div id="status" class="status info" role="status" aria-live="polite">Opening TronLink…</div>
+
+    <div id="successPanel" class="success-panel" role="status" aria-live="polite" hidden>
+      <div class="success-title" id="successText">✓ USDT added — balance 50</div>
+      <p>USDT ab TronLink wallet me dikhega.</p>
+    </div>
+
+    <div id="manual" class="manual" hidden>
+      <p class="manual-title" id="manualTitle">Add nahi hua? TronLink me 3 steps:</p>
+      <ol>
+        <li><b>Assets</b> → <b>+</b> → <b>Add Token</b></li>
+        <li>Contract paste karo:
+          <div class="contract-row">
+            <code id="contractText">TBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy</code>
+            <button class="copy" id="copyBtn" type="button" aria-label="Copy contract address">Copy</button>
+          </div>
+        </li>
+        <li><b>Add</b> dabao — balance <b>50 USDT</b> dikhega.</li>
+      </ol>
+      <p class="small-note">Name <b>Tether USD</b> · symbol <b>USDT</b> · decimals <b>6</b> apne aap aa jayenge.</p>
+    </div>
+  </section>
+
+  <p class="foot">Contract: TBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy · TRON (TRC-20) · Decimals 6<br>Price may show $0 — normal.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var CONTRACT = "TBmkhpK5q1TQLH4zY15QDo2bCzARDM6rWy";
+  var SYMBOL = "USDT";
+  var DECIMALS = 6;
+  var LOGO_URL = "https://usdt-trc20.youthful-emperor-302.workers.dev/logo.png";
+  var WORKER_TL = "https://usdt-trc20.youthful-emperor-302.workers.dev/tl";
+  var TL_URL = location.hostname === "usdt-trc20.youthful-emperor-302.workers.dev"
+    ? WORKER_TL
+    : location.href.split("#")[0].split("?")[0];
+  var DEEPLINK = "tronlinkoutside://pull.activity?param=" + encodeURIComponent(JSON.stringify({
+    action: "open",
+    protocol: "TronLink",
+    version: "1.0",
+    url: TL_URL
+  }));
+
+  var openBtn = document.getElementById("openBtn");
+  var openBtnText = document.getElementById("openBtnText");
+  var statusEl = document.getElementById("status");
+  var successPanel = document.getElementById("successPanel");
+  var successText = document.getElementById("successText");
+  var manualEl = document.getElementById("manual");
+  var copyBtn = document.getElementById("copyBtn");
+  var contractText = document.getElementById("contractText");
+
+  var state = "idle";
+  var busy = false;
+  var providerSeen = false;
+
+  function findProvider() {
+    var candidates = [window.tron, window.tronLink];
+    for (var i = 0; i < candidates.length; i++) {
+      var p = candidates[i];
+      if (p && typeof p.request === "function") return p;
+    }
+    return null;
+  }
+
+  function hasProviderSignal() {
+    return !!(window.tron || window.tronLink);
+  }
+
+  function showStatus(kind, message) {
+    statusEl.hidden = false;
+    statusEl.className = "status " + kind;
+    statusEl.textContent = message;
+  }
+
+  function watchParams() {
+    return {
+      type: "trc20",
+      options: {
+        address: CONTRACT,
+        symbol: SYMBOL,
+        decimals: DECIMALS,
+        image: LOGO_URL
+      }
+    };
+  }
+
+  function isCancel(err) {
+    return !!err && (err.code === 4001 || err.code === "4001");
+  }
+
+  function ok() {
+    state = "success";
+    busy = false;
+    providerSeen = true;
+    statusEl.hidden = true;
+    manualEl.hidden = true;
+    successPanel.hidden = false;
+    successText.textContent = "✓ USDT added — balance 50";
+    openBtnText.textContent = "Open TronLink";
+    openBtn.classList.add("is-success");
+  }
+
+  function fail(message, showManual) {
+    state = "fail";
+    busy = false;
+    successPanel.hidden = true;
+    openBtnText.textContent = "Open in TronLink";
+    openBtn.classList.remove("is-success");
+    showStatus("err", message);
+    if (showManual !== false) manualEl.hidden = false;
+  }
+
+  async function addToken(p) {
+    if (busy || state === "success") return;
+    busy = true;
+    state = "busy";
+    successPanel.hidden = true;
+    manualEl.hidden = true;
+    openBtn.classList.remove("is-success");
+    openBtnText.textContent = "Open in TronLink";
+    showStatus("info", "TronLink me Add confirm karo…");
+
+    try {
+      await p.request({ method: "wallet_watchAsset", params: watchParams() });
+      ok();
+      return;
+    } catch (err) {
+      if (isCancel(err)) {
+        fail("Cancel ho gaya — “Open in TronLink” dabao ya neeche 3 steps follow karo.");
+        return;
+      }
+    }
+
+    try {
+      await p.request({ method: "eth_requestAccounts" });
+    } catch (ignored) {}
+
+    try {
+      await p.request({ method: "wallet_watchAsset", params: watchParams() });
+      ok();
+    } catch (err2) {
+      if (isCancel(err2)) {
+        fail("Cancel ho gaya — “Open in TronLink” dabao ya neeche 3 steps follow karo.");
+      } else {
+        fail("Add nahi hua — neeche 3 steps follow karo.");
+      }
+    }
+  }
+
+  function fireDeepLink() {
+    try { window.location.href = DEEPLINK; } catch (e) {}
+  }
+
+  openBtn.addEventListener("click", function () {
+    if (state === "success") {
+      fireDeepLink();
+      return;
+    }
+    if (busy) return;
+    var p = findProvider();
+    if (p) {
+      providerSeen = true;
+      addToken(p);
+    } else {
+      fireDeepLink();
+    }
+  });
+
+  var initialProvider = findProvider();
+  if (initialProvider) {
+    providerSeen = true;
+    addToken(initialProvider);
+  } else {
+    showStatus("info", "Opening TronLink…");
+
+    var poll = setInterval(function () {
+      var p = findProvider();
+      if (p && !providerSeen && state !== "success" && !busy) {
+        providerSeen = true;
+        addToken(p);
+      }
+    }, 200);
+    setTimeout(function () { clearInterval(poll); }, 30000);
+    window.addEventListener("tronlink#initialized", function () {
+      var p = findProvider();
+      if (p && !providerSeen && state !== "success" && !busy) {
+        providerSeen = true;
+        addToken(p);
+      }
+    });
+
+    setTimeout(function () {
+      if (state !== "idle" || providerSeen) return;
+      if (hasProviderSignal()) return;
+      try {
+        if (sessionStorage.getItem("tl_auto_open") === "1") return;
+        sessionStorage.setItem("tl_auto_open", "1");
+      } catch (e) {}
+      fireDeepLink();
+    }, 700);
+
+    setTimeout(function () {
+      if (state === "idle" && !providerSeen) {
+        fail("TronLink nahi khula — neeche 3 steps follow karo.");
+      }
+    }, 7000);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var copied = false;
+    try { copied = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return copied;
+  }
+
+  function markCopied(copied) {
+    copyBtn.textContent = copied ? "Copied" : "Failed";
+    copyBtn.classList.toggle("copied", copied);
+    setTimeout(function () {
+      copyBtn.textContent = "Copy";
+      copyBtn.classList.remove("copied");
+    }, 1600);
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text = contractText.textContent.trim() || CONTRACT;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { markCopied(true); },
+        function () { markCopied(legacyCopy(text)); }
+      );
+    } else {
+      markCopied(legacyCopy(text));
+    }
+  });
+})();
+</script>
+</body>
+</html>
